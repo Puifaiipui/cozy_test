@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- [CONFIG: ชื่อแท็บเบราว์เซอร์] แก้ชื่อเว็บที่แสดงบนแท็บตรงนี้ -->
+    <title>Our Pastel Diary — Surprise Web</title>
+
+    <!-- [CONFIG: ฟอนต์] โหลดฟอนต์ลายมือ (Mali) และฟอนต์อ่านง่าย (Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- [LINK: ไฟล์ CSS] เชื่อมต่อสไตล์ของเว็บ -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===================================================================== -->
+        <!-- [PART 0: แถบนำทางด่านทั้ง 4 หน้า]                                      -->
+        <!-- ===================================================================== -->
+        <nav class="step-nav" aria-label="ลำดับด่าน">
+            <button class="step-pill active" data-target="stage-1">1. ปกสมุดล็อกรหัส</button>
+            <button class="step-pill" data-target="stage-2" disabled>2. โต๊ะความทรงจำ</button>
+            <button class="step-pill" data-target="stage-3" disabled>3. แผ่นเสียง & เวลา</button>
+            <button class="step-pill" data-target="stage-4" disabled>4. จดหมาย & ตอบกลับ</button>
+        </nav>
+
+        <!-- ===================================================================== -->
+        <!-- [PART 1: หน้า 1 - ปกสมุดไดอารี่ล็อกรหัส 4 หลัก]                        -->
+        <!-- ===================================================================== -->
+        <section id="stage-1" class="stage-card active">
+            <div class="washi-tape"></div>
+            <div class="washi-tape pink"></div>
+
+            <div class="stage-header">
+                <span class="badge">CHAPTER 01 • SECRET LOCK</span>
+                <h1>สมุดบันทึกความทรงจำของเรา</h1>
+                <p class="subtitle">ใส่รหัสลับ 4 หลักเพื่อเปิดสายคาดและเริ่มเปิดอ่านทีละหน้า</p>
+            </div>
+
+            <div class="lock-layout">
+                <!-- [EDIT: คำใบ้รหัสผ่านหน้าแรก] -->
+                <div class="sticky-note">
+                    <strong>📌 โน้ตคำใบ้:</strong><br />
+                    ลองใส่รหัส 4 หลักที่เกี่ยวกับเราสิ (ค่าเริ่มต้นคือ <code>0506</code>)
+                </div>
+
+                <!-- หน้าจอแสดงรหัสที่กด -->
+                <div class="passcode-box">
+                    <div id="passcode-display" class="passcode-dots">____</div>
+                    <p id="passcode-feedback" class="feedback-msg"></p>
+                </div>
+
+                <!-- แป้นกดตัวเลข 0-9 -->
+                <div class="keypad">
+                    <button class="key-btn" data-key="1">1</button>
+                    <button class="key-btn" data-key="2">2</button>
+                    <button class="key-btn" data-key="3">3</button>
+                    <button class="key-btn" data-key="4">4</button>
+                    <button class="key-btn" data-key="5">5</button>
+                    <button class="key-btn" data-key="6">6</button>
+                    <button class="key-btn" data-key="7">7</button>
+                    <button class="key-btn" data-key="8">8</button>
+                    <button class="key-btn" data-key="9">9</button>
+                    <button class="key-btn key-clear" data-key="clear">ลบ</button>
+                    <button class="key-btn" data-key="0">0</button>
+                    <button class="key-btn key-submit" data-key="ok">เปิด</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- [PART 2: หน้า 2 - โต๊ะสแครปบุ๊ก (เรียงรูป + ตอบคำถามเพื่อเปิดจดหมาย)] -->
+        <!-- ===================================================================== -->
+        <section id="stage-2" class="stage-card">
+            <div class="washi-tape"></div>
+            <div class="washi-tape pink"></div>
+
+            <div class="stage-header">
+                <span class="badge">CHAPTER 02 • MEMORY DESK</span>
+                <h2>ไขปริศนาบนโต๊ะเพื่อปลดล็อกซองจดหมาย</h2>
+                <p class="subtitle">ทำภารกิจ 2 อย่างให้สำเร็จเพื่อรับรหัส 2 หลักเปิดซองจดหมาย</p>
+            </div>
+
+            <div class="desk-grid">
+                <!-- ----------------------------------------------------------------- -->
+                <!-- [SUBPART 2A: เรียงไทม์ไลน์รูปโพลารอยด์ 4 ใบ -> ได้รหัสตัวที่ 1]     -->
+                <!-- ----------------------------------------------------------------- -->
+                <div class="desk-panel">
+                    <h3>① เรียงรูปตามลำดับเวลา (ก่อน → หลัง)</h3>
+                    <p class="hint-text">แตะรูป 2 ใบเพื่อสลับตำแหน่ง พอเรียงถูกครบ 4 ใบ รูปจะพลิกเฉลย</p>
+
+                    <!-- การ์ดรูปทั้ง 4 ใบจะถูกสร้างและสลับลำดับอัตโนมัติจาก script.js -->
+                    <div id="polaroid-grid" class="polaroid-grid"></div>
+
+                    <div class="status-bar">
+                        <span id="timeline-status">สถานะ: ยังเรียงไม่ถูก</span>
+                        <span id="code-digit-1" class="secret-badge">รหัส 1: ?</span>
+                    </div>
+                </div>
+
+                <!-- ----------------------------------------------------------------- -->
+                <!-- [SUBPART 2B: ตอบคำถามความทรงจำ -> ได้รหัสตัวที่ 2]              -->
+                <!-- ----------------------------------------------------------------- -->
+                <div class="desk-panel">
+                    <h3>② โพสต์อิทคำถามความทรงจำ</h3>
+                    <!-- [EDIT: คำถามความทรงจำข้อที่ 2] -->
+                    <div class="sticky-note question-note">
+                        <strong>คำถาม:</strong> ร้านแรกหรือเมนูโปรดที่เราไปกินด้วยกันคืออะไร?
+                        <div class="micro-tip">(คำใบ้ในเดโม: พิมพ์ <code>ชาบู</code> หรือ <code>คาเฟ่</code>)</div>
+                    </div>
+
+                    <div class="answer-row">
+                        <input id="memory-answer-input" type="text" class="text-input"
+                            placeholder="พิมพ์คำตอบตรงนี้..." />
+                        <button id="check-memory-btn" class="btn btn-secondary">ตรวจคำตอบ</button>
+                    </div>
+                    <p id="memory-feedback" class="feedback-msg"></p>
+
+                    <div class="status-bar">
+                        <span id="memory-status">สถานะ: รอคำตอบ</span>
+                        <span id="code-digit-2" class="secret-badge">รหัส 2: ?</span>
+                    </div>
+
+                    <!-- --------------------------------------------------------------- -->
+                    <!-- [SUBPART 2C: กล่องปลดล็อกซองจดหมายด้วยรหัส 2 หลักที่ได้มา]       -->
+                    <!-- --------------------------------------------------------------- -->
+                    <div class="envelope-lock-box">
+                        <h4>💌 ซองจดหมายปิดผนึกครั่ง</h4>
+                        <p class="hint-text">กรอกรหัส 2 หลักที่ได้จากฝั่งซ้ายและคำถามด้านบน</p>
+                        <div class="envelope-inputs">
+                            <input id="env-code-1" type="text" maxlength="1" class="pin-input" placeholder="?" />
+                            <input id="env-code-2" type="text" maxlength="1" class="pin-input" placeholder="?" />
+                            <button id="unlock-envelope-btn" class="btn btn-primary">แกะซองจดหมาย</button>
+                        </div>
+                        <p id="envelope-feedback" class="feedback-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav">
+                <button class="btn btn-ghost prev-btn" data-prev="stage-1">← กลับหน้าแรก</button>
+                <button id="to-stage-3-btn" class="btn btn-primary" disabled>ไปหน้าแผ่นเสียง →</button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- [PART 3: หน้า 3 - เครื่องเล่นแผ่นเสียง & ตัวนับเวลา Live Counter]     -->
+        <!-- ===================================================================== -->
+        <section id="stage-3" class="stage-card">
+            <div class="washi-tape"></div>
+            <div class="washi-tape pink"></div>
+
+            <div class="stage-header">
+                <span class="badge">CHAPTER 03 • VINYL & TIME</span>
+                <h2>แผ่นเสียงความทรงจำของเรา</h2>
+                <p class="subtitle">เลือกซองแผ่นเสียงเพื่อเปิดฟังเพลง และดูเวลาที่เราเดินทางมาด้วยกัน</p>
+            </div>
+
+            <div class="music-layout">
+                <!-- [SUBPART 3A: เครื่องเล่นแผ่นเสียง] -->
+                <div class="turntable-box">
+                    <div id="vinyl-disc" class="vinyl-disc">
+                        <div class="vinyl-label">
+                            <!-- [PLACEHOLDER รูปปกอัลบั้มบนกลางแผ่นเสียง] -->
+                            <div class="photo-slot vinyl-center-slot">
+                                <span class="slot-title">VINYL COVER</span>
+                                <span class="slot-hint">ใส่รูปปกเพลง</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tonearm" class="tonearm"></div>
+                    <p id="now-playing-text" class="now-playing">ยังไม่ได้เลือกแผ่นเสียง</p>
+                    <!-- แท็กเสียง: ใส่ไฟล์ .mp3 จริงใน src ได้เลย -->
+                    <audio id="audio-player" preload="none"></audio>
+                </div>
+
+                <!-- [SUBPART 3B: รายการซองแผ่นเสียง 3 ซอง & Live Counter] -->
+                <div class="playlist-box">
+                    <h3>เลือกซองแผ่นเสียง (3 แทร็ก)</h3>
+                    <!-- [EDIT: รายชื่อซองเพลงและข้อความ] แก้ไขได้ใน script.js หรือเพิ่ม/ลดปุ่มตรงนี้ -->
+                    <div id="track-list" class="track-list"></div>
+
+                    <!-- [SUBPART 3C: ตัวนับเวลาเรียลไทม์ Live Counter] -->
+                    <div class="counter-card">
+                        <div class="counter-label">⏳ เวลารวมที่เราอยู่ด้วยกัน / รู้จักกันมา</div>
+                        <div id="live-counter" class="live-counter-display">กำลังคำนวณ...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav">
+                <button class="btn btn-ghost prev-btn" data-prev="stage-2">← กลับหน้าโต๊ะ</button>
+                <button id="to-stage-4-btn" class="btn btn-primary">เปิดจดหมายหน้าสุดท้าย →</button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- [PART 4: หน้า 4 - จดหมายความในใจ + ปุ่มวิ่งหนี + กล่องตอบกลับ]        -->
+        <!-- ===================================================================== -->
+        <section id="stage-4" class="stage-card">
+            <div class="washi-tape"></div>
+            <div class="washi-tape pink"></div>
+
+            <div class="letter-paper">
+                <span class="badge">CHAPTER 04 • DEAR YOU</span>
+                <h2 id="letter-title">ถึงคนสำคัญของเรา</h2>
+
+                <!-- [EDIT: ข้อความจดหมายความในใจ] แก้ข้อความจดหมายได้ใน script.js -->
+                <div id="letter-body" class="letter-body"></div>
+
+                <!-- [SUBPART 4A: คำถามปิดท้าย + ปุ่มตกลง vs ปุ่มวิ่งหนี] -->
+                <div id="proposal-arena" class="proposal-arena">
+                    <p id="proposal-question" class="proposal-question">
+                        อยู่ฉลองและสร้างความทรงจำน่ารักๆ แบบนี้ด้วยกันไปเรื่อยๆ เลยนะ?
+                    </p>
+                    <div class="proposal-buttons">
+                        <button id="yes-btn" class="btn btn-primary">ตกลง แน่นอน! 💕</button>
+                        <button id="runaway-btn" class="btn btn-ghost runaway-btn">ขอคิดดูก่อน</button>
+                    </div>
+                    <p id="proposal-result" class="proposal-result"></p>
+                </div>
+
+                <!-- [SUBPART 4B: กล่องส่งข้อความตอบกลับ / ส่งหัวใจรัวๆ] -->
+                <div class="reply-box">
+                    <h3>💌 ฝากข้อความถึงเราหน่อยสิ</h3>
+                    <div class="heart-burst-row">
+                        <button id="send-heart-btn" class="btn btn-secondary">💖 ส่งหัวใจให้รัวๆ</button>
+                        <span id="heart-count-label" class="heart-count">ส่งไปแล้ว 0 ดวง</span>
+                    </div>
+
+                    <form id="reply-form" class="reply-form">
+                        <textarea id="reply-message" rows="3" class="text-input textarea-input"
+                            placeholder="พิมพ์ข้อความอวยพรหรือความรู้สึกส่งกลับมาได้เลย..." required></textarea>
+                        <button type="submit" class="btn btn-primary">ส่งข้อความความทรงจำ</button>
+                    </form>
+                    <p id="reply-feedback" class="feedback-msg"></p>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav">
+                <button class="btn btn-ghost prev-btn" data-prev="stage-3">← กลับหน้าแผ่นเสียง</button>
+                <button id="restart-btn" class="btn btn-ghost">เริ่มเล่นใหม่อีกครั้ง</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- เลเยอร์สำหรับเอฟเฟกต์หัวใจลอยขึ้นหน้าจอ -->
+    <div id="floating-hearts-layer" class="floating-hearts-layer" aria-hidden="true"></div>
+
+    <!-- [LINK: ไฟล์ JavaScript] เชื่อมต่อลอจิกทั้งหมด -->
+    <script src="script.js"></script>
+</body>
+
+</html>

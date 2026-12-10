@@ -1,0 +1,739 @@
+/* ========================================================================= */
+/* [SECTION 1: ตัวแปรสีและฟอนต์หลัก] แก้โทนสีทั้งเว็บได้จากที่นี่จุดเดียว       */
+/* ========================================================================= */
+:root {
+    --bg-cream: #fdf8f2;
+    --bg-pink: #fadadd;
+    --bg-lavender: #e6d7f5;
+    --bg-mint: #dff2eb;
+    --bg-butter: #fff6b3;
+    --ink-brown: #4a3525;
+    --ink-soft: #7d6350;
+    --accent-peach: #f4978e;
+    --accent-rose: #e06d63;
+    --card-white: #fffdf9;
+    --border-soft: #e6d8cb;
+    --shadow-soft: 0 12px 30px rgba(74, 53, 37, 0.08);
+    --font-hand: 'Mali', cursive;
+    --font-body: 'Prompt', sans-serif;
+}
+
+/* ========================================================================= */
+/* [SECTION 2: พื้นฐานหน้าจอและลายตารางสมุดสแครปบุ๊ก]                      */
+/* ========================================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink-brown);
+    background-color: var(--bg-cream);
+    background-image:
+        linear-gradient(to right, rgba(74, 53, 37, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 53, 37, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    min-height: 100vh;
+    padding: 24px 16px 72px;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hand-font {
+    font-family: var(--font-hand);
+}
+
+.app-shell {
+    max-width: 940px;
+    margin: 0 auto;
+}
+
+code {
+    background: rgba(74, 53, 37, 0.08);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+/* ========================================================================= */
+/* [SECTION 3: แถบนำทางด้านบนและการ์ดแต่ละด่าน]                              */
+/* ========================================================================= */
+.step-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.step-pill {
+    border: 2px dashed var(--border-soft);
+    background: var(--card-white);
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.step-pill.active {
+    background: var(--bg-pink);
+    border-style: solid;
+    border-color: var(--accent-peach);
+    color: var(--ink-brown);
+    font-weight: 600;
+    transform: translateY(-2px);
+}
+
+.step-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stage-card {
+    display: none;
+    position: relative;
+    background: var(--card-white);
+    border: 2px solid var(--border-soft);
+    border-radius: 26px;
+    padding: 36px 28px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeSlideUp 0.35s ease;
+}
+
+.stage-card.active {
+    display: block;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stage-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--bg-lavender);
+    color: var(--ink-brown);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.subtitle,
+.hint-text {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin-top: 6px;
+}
+
+.micro-tip {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 6px;
+}
+
+/* เทปวาชิและกระดาษโพสต์อิท */
+.washi-tape {
+    position: absolute;
+    top: -12px;
+    left: 36px;
+    width: 112px;
+    height: 28px;
+    background: rgba(230, 215, 245, 0.9);
+    border-left: 2px dashed rgba(74, 53, 37, 0.16);
+    border-right: 2px dashed rgba(74, 53, 37, 0.16);
+    transform: rotate(-4deg);
+}
+
+.washi-tape.pink {
+    left: auto;
+    right: 36px;
+    background: rgba(250, 218, 221, 0.95);
+    transform: rotate(5deg);
+}
+
+.sticky-note {
+    background: var(--bg-butter);
+    color: var(--ink-brown);
+    padding: 14px 16px;
+    border-radius: 6px 6px 18px 6px;
+    box-shadow: 0 6px 14px rgba(74, 53, 37, 0.08);
+    transform: rotate(-1.5deg);
+    font-size: 0.9rem;
+    border-left: 5px solid #f2cf49;
+}
+
+/* ========================================================================= */
+/* [SECTION 4: ปุ่ม ฟอร์ม และกรอบรูปเปล่า (PHOTO PLACEHOLDER)]            */
+/* ========================================================================= */
+.btn {
+    font-family: var(--font-body);
+    border: none;
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--accent-peach);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(244, 151, 142, 0.38);
+}
+
+.btn-primary:hover {
+    background: var(--accent-rose);
+}
+
+.btn-secondary {
+    background: var(--bg-lavender);
+    color: var(--ink-brown);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--border-soft);
+    color: var(--ink-brown);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.text-input,
+.textarea-input {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    color: var(--ink-brown);
+    background: #fff;
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 14px;
+    outline: none;
+}
+
+.text-input:focus,
+.textarea-input:focus {
+    border-color: var(--accent-peach);
+}
+
+.feedback-msg {
+    min-height: 22px;
+    font-size: 0.86rem;
+    margin-top: 8px;
+    color: var(--accent-rose);
+    font-weight: 500;
+}
+
+.feedback-msg.ok {
+    color: #2e7d5b;
+}
+
+/* กรอบรูปเปล่าสำหรับวางรูปจริงภายหลัง */
+.photo-slot {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 2.5px dashed #c9b4a2;
+    border-radius: 12px;
+    background: #faf4ed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: var(--ink-soft);
+    overflow: hidden;
+}
+
+.photo-slot .slot-title {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink-brown);
+}
+
+.photo-slot .slot-hint {
+    font-size: 0.72rem;
+    margin-top: 2px;
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ========================================================================= */
+/* [SECTION 5: สไตล์หน้า 1 - แป้นรหัสล็อกสมุด]                               */
+/* ========================================================================= */
+.lock-layout {
+    max-width: 380px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.passcode-box {
+    text-align: center;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.passcode-dots {
+    font-family: var(--font-hand);
+    font-size: 2rem;
+    letter-spacing: 10px;
+    font-weight: 700;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.key-btn {
+    height: 54px;
+    border-radius: 14px;
+    border: 2px solid var(--border-soft);
+    background: #fff;
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink-brown);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.key-btn:hover {
+    background: var(--bg-pink);
+    border-color: var(--accent-peach);
+}
+
+.key-submit {
+    background: var(--accent-peach);
+    border-color: var(--accent-peach);
+    color: #fff;
+}
+
+.shake {
+    animation: shakeX 0.35s ease;
+}
+
+@keyframes shakeX {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    75% {
+        transform: translateX(7px);
+    }
+}
+
+/* ========================================================================= */
+/* [SECTION 6: สไตล์หน้า 2 - โต๊ะสแครปบุ๊ก รูปโพลารอยด์ และซองจดหมาย]       */
+/* ========================================================================= */
+.desk-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+}
+
+@media (max-width: 780px) {
+    .desk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.desk-panel {
+    background: #fdfaf5;
+    border: 2px dashed var(--border-soft);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.polaroid-card {
+    background: #fff;
+    border: 1.5px solid #e5d6c8;
+    border-radius: 12px;
+    padding: 8px 8px 12px;
+    box-shadow: 0 6px 14px rgba(74, 53, 37, 0.07);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.polaroid-card.selected {
+    border-color: var(--accent-rose);
+    transform: translateY(-4px) scale(1.02);
+}
+
+.polaroid-caption {
+    margin-top: 8px;
+    font-family: var(--font-hand);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.polaroid-secret {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    color: var(--accent-rose);
+    text-align: center;
+    min-height: 18px;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-cream);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.secret-badge {
+    background: var(--bg-mint);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.question-note {
+    transform: none;
+}
+
+.answer-row,
+.envelope-inputs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.answer-row .text-input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.envelope-lock-box {
+    margin-top: auto;
+    background: var(--bg-pink);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.pin-input {
+    width: 48px;
+    height: 44px;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 2px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* ========================================================================= */
+/* [SECTION 7: สไตล์หน้า 3 - เครื่องเล่นแผ่นเสียงหมุนได้ & Live Counter]    */
+/* ========================================================================= */
+.music-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (max-width: 780px) {
+    .music-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.turntable-box {
+    position: relative;
+    background: var(--bg-lavender);
+    border-radius: 22px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.vinyl-disc {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle,
+            #231f20 0px,
+            #231f20 3px,
+            #353032 4px,
+            #231f20 6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.vinyl-disc.spinning {
+    animation: spinVinyl 5s linear infinite;
+}
+
+@keyframes spinVinyl {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vinyl-label {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.vinyl-center-slot {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.vinyl-center-slot .slot-hint {
+    display: none;
+}
+
+.now-playing {
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.playlist-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.track-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border-soft);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-body);
+    transition: all 0.2s ease;
+}
+
+.track-item.active {
+    background: var(--bg-pink);
+    border-color: var(--accent-peach);
+    font-weight: 600;
+}
+
+.counter-card {
+    margin-top: 8px;
+    background: var(--bg-cream);
+    border: 2px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.counter-label {
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+}
+
+.live-counter-display {
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* ========================================================================= */
+/* [SECTION 8: สไตล์หน้า 4 - จดหมาย ปุ่มวิ่งหนี กล่องตอบกลับ และหัวใจลอย]   */
+/* ========================================================================= */
+.letter-paper {
+    background: #fffefb;
+    border: 2px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 28px 24px;
+}
+
+.letter-body {
+    margin-top: 16px;
+    line-height: 1.85;
+    white-space: pre-line;
+    font-size: 0.98rem;
+}
+
+.proposal-arena {
+    position: relative;
+    min-height: 150px;
+    margin-top: 26px;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--bg-cream);
+    border: 2px dashed var(--accent-peach);
+    text-align: center;
+}
+
+.proposal-question {
+    font-family: var(--font-hand);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.proposal-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.runaway-btn {
+    position: relative;
+    transition: top 0.18s ease, left 0.18s ease;
+}
+
+.proposal-result {
+    margin-top: 14px;
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-rose);
+}
+
+.reply-box {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 2px dashed var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.heart-burst-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heart-count {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+}
+
+.reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stage-footer-nav {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* เอฟเฟกต์หัวใจลอย */
+.floating-hearts-layer {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 1.5rem;
+    animation: floatUp 2.2s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-90vh) scale(1.35);
+        opacity: 0;
+    }
+}
