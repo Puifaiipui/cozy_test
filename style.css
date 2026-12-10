@@ -736,4 +736,8 @@ code {
         transform: translateY(-90vh) scale(1.35);
         opacity: 0;
     }
+
+    .step-nav {
+        display: none;
+    }
 }
